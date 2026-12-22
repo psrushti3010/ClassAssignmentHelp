@@ -1,0 +1,1000 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class Assignment Help | Learn Better</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #202044;
+            background: #ffffff;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .container {
+            width: min(1180px, 90%);
+            margin: auto;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,0.94);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 4px 25px rgba(40,30,100,0.07);
+        }
+
+        .nav-content {
+            min-height: 82px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 23px;
+            font-weight: 800;
+            color: #4338ca;
+        }
+
+        .logo span {
+            color: #9333ea;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #4b4b68;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #7c3aed;
+        }
+
+        .nav-links .nav-btn {
+            padding: 12px 23px;
+            border-radius: 30px;
+            color: white;
+            background: linear-gradient(120deg,#4f46e5,#9333ea);
+            box-shadow: 0 8px 20px rgba(124,58,237,.25);
+        }
+
+        /* HERO */
+
+        .hero {
+            position: relative;
+            padding: 95px 0;
+            background:
+                radial-gradient(circle at 10% 20%,#ddd6fe 0,transparent 30%),
+                radial-gradient(circle at 90% 80%,#cffafe 0,transparent 30%),
+                linear-gradient(130deg,#f5f3ff,#eef2ff,#ecfeff);
+            overflow: hidden;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            align-items: center;
+            gap: 65px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: white;
+            color: #6d28d9;
+            padding: 10px 19px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 20px rgba(100,70,200,.10);
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(40px,5vw,65px);
+            line-height: 1.15;
+            letter-spacing: -2px;
+            color: #1e1b4b;
+            margin-bottom: 23px;
+        }
+
+        .hero h1 span {
+            display: block;
+            background: linear-gradient(100deg,#4f46e5,#9333ea,#0891b2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-text {
+            color: #646783;
+            font-size: 16px;
+            line-height: 1.9;
+            max-width: 520px;
+            margin-bottom: 32px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 26px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            transition: .3s;
+        }
+
+        .btn-primary {
+            color: white;
+            background: linear-gradient(120deg,#4f46e5,#9333ea);
+            box-shadow: 0 10px 25px rgba(79,70,229,.25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px rgba(79,70,229,.35);
+        }
+
+        .btn-outline {
+            background: white;
+            color: #5b21b6;
+            border: 1px solid #ddd6fe;
+        }
+
+        .btn-outline:hover {
+            background: #f5f3ff;
+            transform: translateY(-3px);
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            border-radius: 30px;
+            box-shadow: 0 25px 65px rgba(49,46,129,.20);
+        }
+
+        .floating-card {
+            position: absolute;
+            bottom: 25px;
+            left: -25px;
+            background: rgba(255,255,255,.95);
+            padding: 20px 25px;
+            border-radius: 17px;
+            box-shadow: 0 12px 35px rgba(30,30,80,.15);
+            font-weight: 800;
+            color: #312e81;
+        }
+
+        .floating-card small {
+            display: block;
+            color: #777891;
+            font-weight: 500;
+            margin-top: 6px;
+        }
+
+        /* COMMON SECTIONS */
+
+        .section {
+            padding: 90px 0;
+        }
+
+        .section-heading {
+            max-width: 680px;
+            margin: 0 auto 50px;
+            text-align: center;
+        }
+
+        .small-title {
+            color: #7c3aed;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 36px;
+            color: #211d4e;
+            margin: 13px 0;
+        }
+
+        .section-heading p {
+            color: #777891;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        /* SERVICES */
+
+        .services {
+            background: white;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 28px;
+        }
+
+        .service-card {
+            background: white;
+            border: 1px solid #eeeafa;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(50,35,100,.05);
+            transition: .35s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 45px rgba(91,33,182,.14);
+            border-color: #d8b4fe;
+        }
+
+        .service-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: .4s;
+        }
+
+        .service-card:hover img {
+            transform: scale(1.04);
+        }
+
+        .service-info {
+            padding: 27px;
+        }
+
+        .service-info h3 {
+            font-family: 'Poppins',sans-serif;
+            font-size: 19px;
+            color: #25234f;
+            margin-bottom: 12px;
+        }
+
+        .service-info p {
+            color: #777891;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .read-more {
+            display: inline-block;
+            margin-top: 19px;
+            color: #7c3aed;
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        /* WHY CHOOSE US */
+
+        .why-section {
+            background: linear-gradient(130deg,#f8f7ff,#f0f9ff);
+        }
+
+        .why-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 65px;
+        }
+
+        .why-image img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            border-radius: 28px;
+            box-shadow: 0 20px 50px rgba(50,40,100,.15);
+        }
+
+        .why-text h2 {
+            font-family: 'Poppins',sans-serif;
+            font-size: 36px;
+            line-height: 1.3;
+            color: #211d4e;
+            margin: 15px 0;
+        }
+
+        .why-text > p {
+            color: #777891;
+            line-height: 1.9;
+            margin-bottom: 25px;
+        }
+
+        .feature {
+            display: flex;
+            gap: 17px;
+            align-items: flex-start;
+            margin: 23px 0;
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            border-radius: 15px;
+            background: linear-gradient(130deg,#ede9fe,#dbeafe);
+            color: #6d28d9;
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .feature h3 {
+            color: #292653;
+            font-size: 16px;
+            margin-bottom: 7px;
+        }
+
+        .feature p {
+            color: #777891;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* HOW IT WORKS */
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 25px;
+        }
+
+        .step-card {
+            padding: 35px 25px;
+            border-radius: 22px;
+            text-align: center;
+            background: white;
+            border: 1px solid #eeeafa;
+            box-shadow: 0 8px 25px rgba(50,35,100,.05);
+            transition: .3s;
+        }
+
+        .step-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(91,33,182,.12);
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 20px;
+            border-radius: 18px;
+            background: linear-gradient(130deg,#4f46e5,#9333ea);
+            color: white;
+            display: grid;
+            place-items: center;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .step-card h3 {
+            font-family: 'Poppins',sans-serif;
+            color: #292653;
+            margin-bottom: 12px;
+        }
+
+        .step-card p {
+            font-size: 14px;
+            color: #777891;
+            line-height: 1.8;
+        }
+
+        /* DYNAMIC CONTENT */
+
+        .content-section {
+            background: #f8f7ff;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 27px;
+        }
+
+        .content-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(30,30,80,.06);
+            transition: .3s;
+        }
+
+        .content-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 35px rgba(91,33,182,.13);
+        }
+
+        .content-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .content-body {
+            padding: 25px;
+        }
+
+        .content-body h3 {
+            font-family: 'Poppins',sans-serif;
+            font-size: 18px;
+            color: #292653;
+            margin-bottom: 12px;
+        }
+
+        .content-body p {
+            font-size: 14px;
+            color: #777891;
+            line-height: 1.8;
+        }
+
+        .no-image {
+            height: 220px;
+            background: linear-gradient(135deg,#ddd6fe,#dbeafe);
+            display: grid;
+            place-items: center;
+            color: #6d28d9;
+            font-size: 48px;
+        }
+
+        /* CTA */
+
+        .cta-section {
+            padding: 85px 0;
+        }
+
+        .cta-box {
+            text-align: center;
+            padding: 75px 25px;
+            border-radius: 30px;
+            color: white;
+            background:
+                radial-gradient(circle at 10% 10%,rgba(255,255,255,.18),transparent 30%),
+                linear-gradient(120deg,#3730a3,#7c3aed,#9333ea);
+            box-shadow: 0 20px 50px rgba(91,33,182,.20);
+        }
+
+        .cta-box h2 {
+            font-family: 'Poppins',sans-serif;
+            font-size: 36px;
+            margin-bottom: 17px;
+        }
+
+        .cta-box p {
+            color: #ede9fe;
+            line-height: 1.8;
+            margin-bottom: 28px;
+        }
+
+        .cta-box .btn {
+            background: white;
+            color: #6d28d9;
+        }
+
+        .cta-box .btn:hover {
+            transform: translateY(-4px);
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #171638;
+            color: white;
+            padding: 55px 0 23px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 35px;
+            padding-bottom: 35px;
+        }
+
+        .footer-content h3 {
+            font-family: 'Poppins',sans-serif;
+            margin-bottom: 15px;
+        }
+
+        .footer-content p {
+            color: #c5c4dc;
+            font-size: 14px;
+            line-height: 1.9;
+            max-width: 360px;
+        }
+
+        .footer-links a {
+            display: block;
+            color: #c5c4dc;
+            font-size: 14px;
+            margin: 12px 0;
+            transition: .3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .copyright {
+            border-top: 1px solid #393758;
+            padding-top: 22px;
+            text-align: center;
+            color: #a5a4bd;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:900px) {
+            .hero-content,
+            .why-content {
+                grid-template-columns: 1fr;
+            }
+
+            .service-grid,
+            .content-grid {
+                grid-template-columns: repeat(2,1fr);
+            }
+
+            .nav-content {
+                flex-wrap: wrap;
+                padding: 15px 0;
+            }
+
+            .nav-links {
+                gap: 17px;
+            }
+        }
+
+        @media(max-width:600px) {
+            .nav-content {
+                flex-direction: column;
+            }
+
+            .nav-links {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 14px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .hero {
+                padding: 60px 0;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero-image img {
+                height: 290px;
+            }
+
+            .floating-card {
+                left: 10px;
+                bottom: 10px;
+                padding: 14px;
+                font-size: 13px;
+            }
+
+            .section {
+                padding: 65px 0;
+            }
+
+            .section-heading h2,
+            .why-text h2,
+            .cta-box h2 {
+                font-size: 28px;
+            }
+
+            .service-grid,
+            .content-grid,
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .why-image img {
+                height: 290px;
+            }
+
+            .cta-box {
+                padding: 50px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+    <div class="container nav-content">
+
+        <a href="/" class="logo">
+            Class<span>Assignment</span>Help.
+        </a>
+
+        <nav class="nav-links">
+            <a href="/">Home</a>
+            <a href="#services">Services</a>
+            <a href="#about">About</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="/admin/login/" class="nav-btn">Get Started →</a>
+        </nav>
+
+    </div>
+</header>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+    <div class="container hero-content">
+
+        <div>
+            <span class="tag">✦ YOUR LEARNING PARTNER</span>
+
+            <h1>
+                Make Learning
+                <span>Simple & Better.</span>
+            </h1>
+
+            <p class="hero-text">
+                Welcome to Class Assignment Help! Discover helpful
+                academic resources, explore learning opportunities
+                and make your educational journey easier.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#services" class="btn btn-primary">
+                    Explore Services →
+                </a>
+
+                <a href="#about" class="btn btn-outline">
+                    Learn More
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-image">
+
+            <img
+                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=85"
+                alt="Students studying together">
+
+            <div class="floating-card">
+                ✨ Learn. Grow. Succeed.
+                <small>Your academic journey starts here.</small>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- SERVICES -->
+
+<section class="section services" id="services">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="small-title">WHAT WE OFFER</span>
+            <h2>Explore Our Services</h2>
+            <p>
+                Everything you need to make your academic
+                learning journey more organized and productive.
+            </p>
+        </div>
+
+        <div class="service-grid">
+
+            <div class="service-card">
+                <img
+                    src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=80"
+                    alt="Assignment support">
+
+                <div class="service-info">
+                    <h3>Assignment Support</h3>
+                    <p>
+                        Get organized guidance and helpful resources
+                        for your academic assignments.
+                    </p>
+                    <a href="#how-it-works" class="read-more">
+                        Explore More →
+                    </a>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <img
+                    src="https://images.unsplash.com/photo-1456324504439-367cee3b3c32?auto=format&fit=crop&w=800&q=80"
+                    alt="Study resources">
+
+                <div class="service-info">
+                    <h3>Study Resources</h3>
+                    <p>
+                        Explore learning materials that help you
+                        understand important topics.
+                    </p>
+                    <a href="#how-it-works" class="read-more">
+                        Explore More →
+                    </a>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <img
+                    src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80"
+                    alt="Online learning">
+
+                <div class="service-info">
+                    <h3>Online Learning</h3>
+                    <p>
+                        Discover a convenient way to learn,
+                        practice and improve your knowledge.
+                    </p>
+                    <a href="#how-it-works" class="read-more">
+                        Explore More →
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- WHY CHOOSE US -->
+
+<section class="section why-section" id="about">
+    <div class="container why-content">
+
+        <div class="why-image">
+            <img
+                src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1000&q=85"
+                alt="Students learning together">
+        </div>
+
+        <div class="why-text">
+
+            <span class="small-title">WHY CHOOSE US</span>
+
+            <h2>Helping Students Move Forward</h2>
+
+            <p>
+                We believe every student deserves access to
+                organized learning resources and a supportive
+                academic experience.
+            </p>
+
+            <div class="feature">
+                <div class="feature-icon">✓</div>
+                <div>
+                    <h3>Student Friendly</h3>
+                    <p>
+                        A simple and easy-to-use learning platform.
+                    </p>
+                </div>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">📚</div>
+                <div>
+                    <h3>Useful Resources</h3>
+                    <p>
+                        Helpful academic content in one convenient place.
+                    </p>
+                </div>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">⚡</div>
+                <div>
+                    <h3>Easy Experience</h3>
+                    <p>
+                        Explore services and learning resources with ease.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- HOW IT WORKS -->
+
+<section class="section" id="how-it-works">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="small-title">GET STARTED</span>
+            <h2>How It Works</h2>
+            <p>
+                Start exploring our platform in three simple steps.
+            </p>
+        </div>
+
+        <div class="steps-grid">
+
+            <div class="step-card">
+                <div class="step-number">01</div>
+                <h3>Explore</h3>
+                <p>
+                    Browse through the available academic
+                    services and resources.
+                </p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">02</div>
+                <h3>Discover</h3>
+                <p>
+                    Find useful information and learning
+                    materials for your needs.
+                </p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">03</div>
+                <h3>Learn & Grow</h3>
+                <p>
+                    Use the resources to support your
+                    learning journey.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- DYNAMIC DJANGO CONTENT -->
+
+{% if contents %}
+<section class="section content-section">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="small-title">LATEST UPDATES</span>
+            <h2>Discover Our Content</h2>
+            <p>
+                Explore the latest information added to our platform.
+            </p>
+        </div>
+
+        <div class="content-grid">
+
+            {% for item in contents %}
+            <div class="content-card">
+
+                {% if item.image %}
+                    <img src="{{ item.image.url }}" alt="{{ item.title }}">
+                {% else %}
+                    <div class="no-image">📖</div>
+                {% endif %}
+
+                <div class="content-body">
+                    <h3>{{ item.title }}</h3>
+                    <p>{{ item.description }}</p>
+                </div>
+
+            </div>
+            {% endfor %}
+
+        </div>
+    </div>
+</section>
+{% endif %}
+
+
+<!-- CALL TO ACTION -->
+
+<section class="cta-section">
+    <div class="container">
+
+        <div class="cta-box">
+            <h2>Ready to Start Learning?</h2>
+
+            <p>
+                Take the next step in your academic journey.
+                Explore our platform today!
+            </p>
+
+            <a href="#services" class="btn">
+                Explore Now →
+            </a>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+    <div class="container">
+
+        <div class="footer-content">
+
+            <div>
+                <h3>Class Assignment Help.</h3>
+
+                <p>
+                    Your learning partner for a better,
+                    simpler and more organized academic experience.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="/">Home</a>
+                <a href="#services">Services</a>
+                <a href="#about">About Us</a>
+                <a href="#how-it-works">How It Works</a>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 Class Assignment Help. All Rights Reserved.
+        </div>
+
+    </div>
+</footer>
+
+</body>
+</html>
