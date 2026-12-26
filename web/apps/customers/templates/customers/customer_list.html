@@ -1,0 +1,187 @@
+
+{% extends "base.html" %}
+
+{% block title %}Customer Management{% endblock %}
+
+{% block extra_css %}
+<style>
+.customer-page {
+    padding: 30px 0;
+}
+.customer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+.customer-header h1 {
+    color: #302044;
+    font-weight: 800;
+    margin: 0;
+}
+.customer-card {
+    background: white;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 5px 25px rgba(40, 25, 65, .08);
+}
+.customer-toolbar {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+.customer-search {
+    display: flex;
+    gap: 8px;
+    flex: 1;
+    max-width: 450px;
+}
+.customer-search input {
+    flex: 1;
+    min-width: 0;
+    padding: 11px 14px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+}
+.btn-custom {
+    display: inline-block;
+    border: none;
+    border-radius: 9px;
+    padding: 11px 17px;
+    background: #76518f;
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+    font-weight: 600;
+}
+.btn-custom:hover {
+    background: #56366f;
+    color: white;
+}
+.btn-view { background: #2878b9; }
+.btn-edit { background: #d99424; }
+.btn-delete { background: #d64c5c; }
+.customer-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.customer-table th {
+    background: #f3eff8;
+    color: #302044;
+    padding: 14px;
+    text-align: left;
+}
+.customer-table td {
+    padding: 14px;
+    border-bottom: 1px solid #eee;
+}
+.customer-table tr:hover {
+    background: #faf8fc;
+}
+.action-links {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+.action-links a {
+    padding: 7px 10px;
+    font-size: 12px;
+    border-radius: 6px;
+    color: white;
+    text-decoration: none;
+}
+.empty-message {
+    text-align: center;
+    padding: 35px;
+    color: #777;
+}
+@media(max-width: 700px) {
+    .customer-card { overflow-x: auto; }
+    .customer-table { min-width: 700px; }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container customer-page">
+
+    <div class="customer-header">
+        <div>
+            <h1>Customer Management</h1>
+            <p class="text-muted mb-0">Manage all registered customers.</p>
+        </div>
+
+        <a href="{% url 'customers:customer_add' %}" class="btn-custom">
+            + Add Customer
+        </a>
+    </div>
+
+    <div class="customer-card">
+
+        <div class="customer-toolbar">
+            <div>
+                <strong>Total Customers: {{ total_customers }}</strong>
+                {% if search_query %}
+                    <span class="text-muted"> | Search results: {{ customers|length }}</span>
+                {% endif %}
+            </div>
+
+            <form method="get" class="customer-search">
+                <input
+                    type="text"
+                    name="q"
+                    placeholder="Search name, email or contact..."
+                    value="{{ search_query }}"
+                >
+                <button type="submit" class="btn-custom">Search</button>
+                {% if search_query %}
+                    <a href="{% url 'customers:customer_list' %}" class="btn-custom">Clear</a>
+                {% endif %}
+            </form>
+        </div>
+
+        <table class="customer-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Contact Number</th>
+                    <th>Created At</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for customer in customers %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ customer.full_name }}</td>
+                    <td>{{ customer.email }}</td>
+                    <td>{{ customer.contact_number }}</td>
+                    <td>{{ customer.created_at|date:"d M Y" }}</td>
+                    <td>
+                        <div class="action-links">
+                            <a href="{% url 'customers:customer_detail' customer.id %}" class="btn-view">View</a>
+                            <a href="{% url 'customers:customer_edit' customer.id %}" class="btn-edit">Edit</a>
+                            <a href="{% url 'customers:customer_delete' customer.id %}" class="btn-delete">Delete</a>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="empty-message">
+                        No customers found.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+</div>
+{% endblock %}

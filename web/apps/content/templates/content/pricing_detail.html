@@ -1,0 +1,93 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Pricing Details{% endblock %}
+
+{% block extra_css %}
+<style>
+.pricing-detail {
+    max-width: 750px;
+    margin: 40px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(40,30,80,.1);
+}
+.pricing-detail h2 { color: #302044; margin-bottom: 20px; }
+.detail-row {
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+.detail-row strong {
+    display: block;
+    color: #6541a5;
+    margin-bottom: 6px;
+}
+.status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #e5f7ed;
+    color: #187343;
+}
+.inactive { background: #fce8e8; color: #b42318; }
+.actions { display: flex; gap: 12px; margin-top: 25px; flex-wrap: wrap; }
+.actions a {
+    padding: 11px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    background: #6541a5;
+    color: white;
+}
+.actions a.back { background: #eee; color: #302044; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="pricing-detail">
+    <h2>Pricing Plan Details</h2>
+
+    <div class="detail-row">
+        <strong>Plan ID</strong>
+        {{ pricing.id }}
+    </div>
+
+    <div class="detail-row">
+        <strong>Plan Title</strong>
+        {{ pricing.title }}
+    </div>
+
+    <div class="detail-row">
+        <strong>Description</strong>
+        {{ pricing.description|default:"No description available."|linebreaks }}
+    </div>
+
+    <div class="detail-row">
+        <strong>Price</strong>
+        ₹{{ pricing.price }}
+    </div>
+
+    <div class="detail-row">
+        <strong>Duration</strong>
+        {{ pricing.duration|default:"Not specified" }}
+    </div>
+
+    <div class="detail-row">
+        <strong>Status</strong>
+        {% if pricing.is_active %}
+            <span class="status">Active</span>
+        {% else %}
+            <span class="status inactive">Inactive</span>
+        {% endif %}
+    </div>
+
+    <div class="detail-row">
+        <strong>Created At</strong>
+        {{ pricing.created_at|date:"d M Y, h:i A" }}
+    </div>
+
+    <div class="actions">
+        <a href="{% url 'content:pricing_edit' pricing.id %}">Edit Plan</a>
+        <a href="{% url 'content:pricing_list' %}" class="back">Back to Pricing</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,104 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Contact Enquiries{% endblock %}
+
+{% block extra_css %}
+<style>
+.enquiry-page {
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 25px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(40,30,80,.08);
+}
+.enquiry-page h2 { color: #302044; margin-bottom: 20px; }
+.enquiry-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+.enquiry-search { display: flex; gap: 8px; }
+.enquiry-search input {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+.enquiry-search button, .action-link {
+    padding: 10px 15px;
+    border: 0;
+    border-radius: 7px;
+    background: #6541a5;
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+}
+.enquiry-table { width: 100%; border-collapse: collapse; margin-top: 22px; }
+.enquiry-table th, .enquiry-table td {
+    padding: 13px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+}
+.enquiry-table th { background: #f4f0fa; color: #302044; }
+.status { font-weight: 600; }
+.empty { padding: 25px; text-align: center; color: #777; }
+@media(max-width:700px) {
+    .enquiry-table { min-width: 750px; }
+    .table-wrap { overflow-x: auto; }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="enquiry-page">
+    <div class="enquiry-top">
+        <div>
+            <h2>Contact Enquiries</h2>
+            <p>Total Enquiries: <strong>{{ total_enquiries }}</strong></p>
+        </div>
+
+        <form method="GET" class="enquiry-search">
+            <input type="text" name="q" value="{{ search_query }}"
+                   placeholder="Search name, email, subject or status">
+            <button type="submit">Search</button>
+        </form>
+    </div>
+
+    <div class="table-wrap">
+        <table class="enquiry-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Subject</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for enquiry in enquiries %}
+                <tr>
+                    <td>{{ enquiry.id }}</td>
+                    <td>{{ enquiry.full_name }}</td>
+                    <td>{{ enquiry.email }}</td>
+                    <td>{{ enquiry.subject }}</td>
+                    <td class="status">{{ enquiry.get_status_display }}</td>
+                    <td>{{ enquiry.created_at|date:"d M Y" }}</td>
+                    <td>
+                        <a class="action-link" href="{% url 'contact:enquiry_detail' enquiry.id %}">View</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="empty">No enquiries found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

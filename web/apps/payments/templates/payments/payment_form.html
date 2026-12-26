@@ -1,0 +1,98 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Payment Form{% endblock %}
+
+{% block extra_css %}
+<style>
+.payment-page {
+    max-width: 750px;
+    margin: 40px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(40,30,80,.1);
+}
+.payment-page h2 {
+    color: #302044;
+    margin-bottom: 25px;
+}
+.payment-page label {
+    display: block;
+    margin: 15px 0 7px;
+    font-weight: 600;
+}
+.payment-page input,
+.payment-page select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+.payment-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+.payment-actions button,
+.payment-actions a {
+    padding: 11px 20px;
+    border: 0;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+}
+.payment-actions button {
+    background: #6541a5;
+    color: white;
+}
+.payment-actions a {
+    background: #eee;
+    color: #302044;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="payment-page">
+    <h2>{% if payment %}Edit Payment{% else %}Add Payment{% endif %}</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Order</label>
+        <select name="order" required>
+            <option value="">Select Order</option>
+            {% for order in orders %}
+            <option value="{{ order.id }}" {% if payment and payment.order_id == order.id %}selected{% endif %}>
+                {{ order.assignment_title }} - {{ order.customer.full_name }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <label>Amount</label>
+        <input type="number" name="amount" step="0.01" min="0.01" value="{{ payment.amount|default:'' }}" required>
+
+        <label>Payment Method</label>
+        <select name="payment_method" required>
+            <option value="online" {% if payment.payment_method == 'online' %}selected{% endif %}>Online</option>
+            <option value="cash" {% if payment.payment_method == 'cash' %}selected{% endif %}>Cash</option>
+        </select>
+
+        <label>Payment Status</label>
+        <select name="status" required>
+            {% for value, label in payment_status_choices %}
+            <option value="{{ value }}" {% if payment and payment.status == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Transaction ID</label>
+        <input type="text" name="transaction_id" value="{{ payment.transaction_id|default:'' }}">
+
+        <div class="payment-actions">
+            <button type="submit">Save Payment</button>
+            <a href="{% url 'payments:payment_list' %}">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

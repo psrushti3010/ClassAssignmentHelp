@@ -1,0 +1,212 @@
+
+{% extends "base.html" %}
+
+{% block title %}Payment Details | Class Assignment Help{% endblock %}
+
+{% block extra_css %}
+<style>
+    .payment-container {
+        max-width: 1000px;
+        margin: 45px auto;
+        padding: 20px;
+    }
+
+    .payment-card {
+        background: #fff;
+        padding: 35px;
+        border-radius: 18px;
+        box-shadow: 0 8px 30px rgba(35, 35, 90, 0.10);
+    }
+
+    .page-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 30px;
+    }
+
+    .page-heading h1 {
+        color: #302044;
+        font-size: 28px;
+        margin: 0;
+    }
+
+    .details-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 22px;
+    }
+
+    .detail-box {
+        background: #f7f5fc;
+        padding: 20px;
+        border-radius: 12px;
+        border: 1px solid #ebe5f5;
+    }
+
+    .detail-box label {
+        display: block;
+        color: #777;
+        font-size: 13px;
+        margin-bottom: 8px;
+    }
+
+    .detail-box p {
+        color: #302044;
+        font-size: 16px;
+        font-weight: 600;
+        margin: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .status {
+        display: inline-block;
+        padding: 7px 15px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 600;
+        text-transform: capitalize;
+    }
+
+    .completed {
+        background: #dcfce7;
+        color: #166534;
+    }
+
+    .pending {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    .failed {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+
+    .refunded {
+        background: #dbeafe;
+        color: #1e40af;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 12px;
+        margin-top: 30px;
+        flex-wrap: wrap;
+    }
+
+    .btn {
+        text-decoration: none;
+        padding: 11px 22px;
+        border-radius: 9px;
+        font-weight: 600;
+        display: inline-block;
+        border: none;
+    }
+
+    .btn-back {
+        background: #eeeaf5;
+        color: #302044;
+    }
+
+    .btn-edit {
+        background: #302044;
+        color: white;
+    }
+
+    .btn:hover {
+        opacity: 0.85;
+    }
+
+    @media (max-width: 600px) {
+        .details-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .payment-card {
+            padding: 22px;
+        }
+
+        .page-heading h1 {
+            font-size: 23px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="payment-container">
+    <div class="payment-card">
+
+        <div class="page-heading">
+            <h1>Payment Details</h1>
+            <span class="status {{ payment.status }}">
+                {{ payment.get_status_display }}
+            </span>
+        </div>
+
+        <div class="details-grid">
+
+            <div class="detail-box">
+                <label>Payment ID</label>
+                <p>#{{ payment.id }}</p>
+            </div>
+
+            <div class="detail-box">
+                <label>Assignment Title</label>
+                <p>{{ payment.order.assignment_title }}</p>
+            </div>
+
+            <div class="detail-box">
+                <label>Customer Name</label>
+                <p>{{ payment.order.customer.full_name }}</p>
+            </div>
+
+            <div class="detail-box">
+                <label>Customer Email</label>
+                <p>{{ payment.order.customer.email }}</p>
+            </div>
+
+            <div class="detail-box">
+                <label>Payment Amount</label>
+                <p>₹{{ payment.amount }}</p>
+            </div>
+
+            <div class="detail-box">
+                <label>Payment Method</label>
+                <p>{{ payment.get_payment_method_display }}</p>
+            </div>
+
+            <div class="detail-box">
+                <label>Transaction ID</label>
+                <p>
+                    {% if payment.transaction_id %}
+                        {{ payment.transaction_id }}
+                    {% else %}
+                        Not Available
+                    {% endif %}
+                </p>
+            </div>
+
+            <div class="detail-box">
+                <label>Payment Date</label>
+                <p>{{ payment.created_at|date:"d M Y, h:i A" }}</p>
+            </div>
+
+        </div>
+
+        <div class="action-buttons">
+            <a href="{% url 'payments:payment_list' %}" class="btn btn-back">
+                Back to Payments
+            </a>
+
+            <a href="{% url 'payments:payment_edit' payment.id %}" class="btn btn-edit">
+                Edit Payment
+            </a>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

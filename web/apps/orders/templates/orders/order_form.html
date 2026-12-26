@@ -1,0 +1,155 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block extra_css %}
+<style>
+.order-form-page {
+    max-width: 750px;
+    margin: 40px auto;
+    padding: 0 15px;
+}
+.order-form-card {
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 5px 25px rgba(40, 25, 65, .09);
+}
+.order-form-card h2 {
+    color: #302044;
+    font-weight: 800;
+    margin-bottom: 25px;
+}
+.form-group {
+    margin-bottom: 20px;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #302044;
+    font-weight: 600;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    outline: none;
+}
+.form-group textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #76518f;
+    box-shadow: 0 0 0 3px rgba(118, 81, 143, .12);
+}
+.btn-save {
+    background: #76518f;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 9px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.btn-save:hover { background: #56366f; }
+.btn-cancel {
+    display: inline-block;
+    padding: 12px 22px;
+    border-radius: 9px;
+    background: #eee;
+    color: #333;
+    text-decoration: none;
+    margin-left: 8px;
+}
+.error-message {
+    color: #b42332;
+    background: #fff0f1;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="order-form-page">
+    <div class="order-form-card">
+
+        <h2>{{ page_title }}</h2>
+
+        {% if error %}
+            <div class="error-message">{{ error }}</div>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label>Customer</label>
+                <select name="customer" required>
+                    <option value="">Select Customer</option>
+
+                    {% for customer in customers %}
+                    <option
+                        value="{{ customer.id }}"
+                        {% if order and order.customer_id == customer.id %}selected{% endif %}
+                    >
+                        {{ customer.full_name }} ({{ customer.email }})
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Assignment Title</label>
+                <input
+                    type="text"
+                    name="assignment_title"
+                    value="{{ order.assignment_title|default:'' }}"
+                    placeholder="Enter assignment title"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Description</label>
+                <textarea
+                    name="description"
+                    placeholder="Enter assignment description"
+                    required
+                >{{ order.description|default:'' }}</textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Order Status</label>
+                <select name="status" required>
+                    {% for value, label in order.STATUS_CHOICES %}
+                    <option
+                        value="{{ value }}"
+                        {% if order and order.status == value %}selected{% elif not order and value == 'pending' %}selected{% endif %}
+                    >
+                        {{ label }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <button type="submit" class="btn-save">
+                {{ button_text }}
+            </button>
+
+            <a href="{% url 'orders:order_list' %}" class="btn-cancel">
+                Cancel
+            </a>
+        </form>
+
+    </div>
+</div>
+{% endblock %}
