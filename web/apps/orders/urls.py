@@ -1,5 +1,13 @@
+
 from django.urls import path
+from . import views
 
 app_name = 'orders'
 
-urlpatterns = []
+urlpatterns = [
+    path('', views.order_list, name='order_list'),
+    path('add/', views.order_add, name='order_add'),
+    path('<int:order_id>/', views.order_detail, name='order_detail'),
+    path('<int:order_id>/edit/', views.order_edit, name='order_edit'),
+    path('<int:order_id>/delete/', views.order_delete, name='order_delete'),
+]

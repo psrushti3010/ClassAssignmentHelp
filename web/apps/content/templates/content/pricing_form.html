@@ -1,0 +1,88 @@
+﻿{% extends "base.html" %}
+
+{% block title %}{{ form_title }}{% endblock %}
+
+{% block extra_css %}
+<style>
+.pricing-form {
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(40,30,80,.1);
+}
+.pricing-form h2 { color: #302044; margin-bottom: 25px; }
+.pricing-form label {
+    display: block;
+    margin: 15px 0 8px;
+    font-weight: 600;
+}
+.pricing-form input, .pricing-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+.pricing-form textarea { min-height: 120px; }
+.active-check {
+    display: flex !important;
+    align-items: center;
+    gap: 10px;
+}
+.active-check input { width: auto; }
+.form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+.form-actions button, .form-actions a {
+    padding: 11px 18px;
+    border: 0;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+}
+.form-actions button { background: #6541a5; color: white; }
+.form-actions a { background: #eee; color: #302044; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="pricing-form">
+    <h2>{{ form_title }}</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label for="title">Plan Title</label>
+        <input type="text" id="title" name="title"
+               value="{{ pricing.title|default:'' }}" required>
+
+        <label for="description">Description</label>
+        <textarea id="description" name="description">{{ pricing.description|default:'' }}</textarea>
+
+        <label for="price">Price (₹)</label>
+        <input type="number" id="price" name="price"
+               step="0.01" min="0.01"
+               value="{{ pricing.price|default:'' }}" required>
+
+        <label for="duration">Duration</label>
+        <input type="text" id="duration" name="duration"
+               placeholder="Example: 7 Days, 1 Month"
+               value="{{ pricing.duration|default:'' }}">
+
+        <label class="active-check">
+            <input type="checkbox" name="is_active"
+                   {% if pricing.is_active or not pricing %}checked{% endif %}>
+            Active Plan
+        </label>
+
+        <div class="form-actions">
+            <button type="submit">Save Pricing Plan</button>
+            <a href="{% url 'content:pricing_list' %}">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

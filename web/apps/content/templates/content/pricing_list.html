@@ -1,0 +1,143 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Pricing Management{% endblock %}
+
+{% block extra_css %}
+<style>
+.pricing-container {
+    max-width: 1150px;
+    margin: 40px auto;
+    padding: 25px;
+}
+.pricing-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+.pricing-header h2 { color: #302044; }
+.add-btn {
+    background: #6541a5;
+    color: white;
+    padding: 11px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+.pricing-summary {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+    box-shadow: 0 5px 20px rgba(40,30,80,.08);
+}
+.search-form { display: flex; gap: 10px; margin-bottom: 22px; }
+.search-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+.search-form button {
+    background: #6541a5;
+    color: white;
+    border: 0;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.table-wrap {
+    overflow-x: auto;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(40,30,80,.08);
+}
+table { width: 100%; border-collapse: collapse; min-width: 650px; }
+th, td { padding: 15px; text-align: left; border-bottom: 1px solid #eee; }
+th { background: #f4f0fa; color: #302044; }
+.status {
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #e5f7ed;
+    color: #187343;
+}
+.inactive { background: #fce8e8; color: #b42318; }
+.action-links a {
+    color: #6541a5;
+    text-decoration: none;
+    margin-right: 10px;
+    font-weight: 600;
+}
+.empty { text-align: center; padding: 30px; color: #777; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="pricing-container">
+
+    <div class="pricing-header">
+        <h2>Pricing Management</h2>
+        <a href="{% url 'content:pricing_add' %}" class="add-btn">
+            + Add Pricing Plan
+        </a>
+    </div>
+
+    <div class="pricing-summary">
+        <strong>Total Pricing Plans:</strong> {{ total_pricing }}
+    </div>
+
+    <form method="GET" class="search-form">
+        <input type="text" name="q"
+               placeholder="Search pricing plans..."
+               value="{{ search_query }}">
+        <button type="submit">Search</button>
+    </form>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Plan Title</th>
+                    <th>Price</th>
+                    <th>Duration</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for pricing in pricing_plans %}
+                <tr>
+                    <td>{{ pricing.id }}</td>
+                    <td>{{ pricing.title }}</td>
+                    <td>₹{{ pricing.price }}</td>
+                    <td>{{ pricing.duration|default:"-" }}</td>
+                    <td>
+                        {% if pricing.is_active %}
+                            <span class="status">Active</span>
+                        {% else %}
+                            <span class="status inactive">Inactive</span>
+                        {% endif %}
+                    </td>
+                    <td class="action-links">
+                        <a href="{% url 'content:pricing_detail' pricing.id %}">View</a>
+                        <a href="{% url 'content:pricing_edit' pricing.id %}">Edit</a>
+                        <a href="{% url 'content:pricing_delete' pricing.id %}">Delete</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="empty">
+                        No pricing plans available.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+{% endblock %}

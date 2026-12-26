@@ -1,0 +1,87 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Service Details{% endblock %}
+
+{% block extra_css %}
+<style>
+.detail-card {
+    max-width: 750px;
+    margin: 40px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(40,30,80,.1);
+}
+.detail-card h2 { color: #302044; margin-bottom: 20px; }
+.detail-row {
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+.detail-row strong {
+    display: block;
+    color: #6541a5;
+    margin-bottom: 6px;
+}
+.status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #e5f7ed;
+    color: #187343;
+}
+.actions { display: flex; gap: 12px; margin-top: 25px; flex-wrap: wrap; }
+.actions a {
+    padding: 11px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    background: #6541a5;
+    color: white;
+}
+.actions a.back { background: #eee; color: #302044; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="detail-card">
+    <h2>Service Details</h2>
+
+    <div class="detail-row">
+        <strong>Service ID</strong>
+        {{ service.id }}
+    </div>
+
+    <div class="detail-row">
+        <strong>Title</strong>
+        {{ service.title }}
+    </div>
+
+    <div class="detail-row">
+        <strong>Description</strong>
+        {{ service.description|linebreaks }}
+    </div>
+
+    <div class="detail-row">
+        <strong>Price</strong>
+        ₹{{ service.price }}
+    </div>
+
+    <div class="detail-row">
+        <strong>Status</strong>
+        {% if service.is_active %}
+            <span class="status">Active</span>
+        {% else %}
+            <span class="status">Inactive</span>
+        {% endif %}
+    </div>
+
+    <div class="detail-row">
+        <strong>Created At</strong>
+        {{ service.created_at|date:"d M Y, h:i A" }}
+    </div>
+
+    <div class="actions">
+        <a href="{% url 'content:service_edit' service.id %}">Edit Service</a>
+        <a href="{% url 'content:service_list' %}" class="back">Back to Services</a>
+    </div>
+</div>
+{% endblock %}

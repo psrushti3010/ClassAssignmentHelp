@@ -1,0 +1,65 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Edit Enquiry Status{% endblock %}
+
+{% block extra_css %}
+<style>
+.enquiry-form {
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(40,30,80,.1);
+}
+.enquiry-form h2 { color: #302044; margin-bottom: 25px; }
+.enquiry-form label {
+    display: block;
+    margin: 15px 0 8px;
+    font-weight: 600;
+}
+.enquiry-form select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+.form-actions { display: flex; gap: 12px; margin-top: 25px; }
+.form-actions button, .form-actions a {
+    padding: 11px 18px;
+    border: 0;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+}
+.form-actions button { background: #6541a5; color: white; }
+.form-actions a { background: #eee; color: #302044; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="enquiry-form">
+    <h2>Edit Enquiry Status</h2>
+
+    <p><strong>Name:</strong> {{ enquiry.full_name }}</p>
+    <p><strong>Subject:</strong> {{ enquiry.subject }}</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label for="status">Enquiry Status</label>
+        <select name="status" id="status" required>
+            {% for value, label in status_choices %}
+            <option value="{{ value }}" {% if enquiry.status == value %}selected{% endif %}>
+                {{ label }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <div class="form-actions">
+            <button type="submit">Update Status</button>
+            <a href="{% url 'contact:enquiry_detail' enquiry.id %}">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

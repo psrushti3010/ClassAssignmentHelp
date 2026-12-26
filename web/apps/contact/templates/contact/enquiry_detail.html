@@ -1,0 +1,58 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Enquiry Details{% endblock %}
+
+{% block extra_css %}
+<style>
+.detail-page {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(40,30,80,.1);
+}
+.detail-page h2 { color: #302044; margin-bottom: 25px; }
+.detail-row {
+    padding: 14px 0;
+    border-bottom: 1px solid #eee;
+}
+.detail-row strong {
+    display: inline-block;
+    width: 150px;
+    color: #6541a5;
+}
+.detail-actions { display: flex; gap: 12px; margin-top: 25px; flex-wrap: wrap; }
+.detail-actions a, .detail-actions button {
+    padding: 11px 18px;
+    border: 0;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+    background: #6541a5;
+    color: white;
+}
+.detail-actions .back { background: #eee; color: #302044; }
+.detail-actions .delete { background: #c0392b; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="detail-page">
+    <h2>Enquiry Details</h2>
+
+    <div class="detail-row"><strong>Name:</strong> {{ enquiry.full_name }}</div>
+    <div class="detail-row"><strong>Email:</strong> {{ enquiry.email }}</div>
+    <div class="detail-row"><strong>Phone:</strong> {{ enquiry.phone|default:"Not provided" }}</div>
+    <div class="detail-row"><strong>Subject:</strong> {{ enquiry.subject }}</div>
+    <div class="detail-row"><strong>Message:</strong><br>{{ enquiry.message|linebreaksbr }}</div>
+    <div class="detail-row"><strong>Status:</strong> {{ enquiry.get_status_display }}</div>
+    <div class="detail-row"><strong>Created:</strong> {{ enquiry.created_at|date:"d M Y, h:i A" }}</div>
+
+    <div class="detail-actions">
+        <a href="{% url 'contact:enquiry_edit' enquiry.id %}">Edit Status</a>
+        <a class="delete" href="{% url 'contact:enquiry_delete' enquiry.id %}">Delete</a>
+        <a class="back" href="{% url 'contact:enquiry_list' %}">Back to List</a>
+    </div>
+</div>
+{% endblock %}

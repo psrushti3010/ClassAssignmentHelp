@@ -1,0 +1,135 @@
+
+{% extends "base.html" %}
+
+{% block title %}Order Details{% endblock %}
+
+{% block extra_css %}
+<style>
+.order-detail-page {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 0 15px;
+}
+.order-detail-card {
+    background: white;
+    border-radius: 18px;
+    padding: 35px;
+    box-shadow: 0 5px 25px rgba(40, 25, 65, .08);
+}
+.order-detail-card h2 {
+    color: #302044;
+    font-weight: 800;
+    margin-bottom: 25px;
+}
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 16px 0;
+    border-bottom: 1px solid #eee;
+}
+.detail-label {
+    color: #777;
+    font-weight: 600;
+}
+.detail-value {
+    color: #302044;
+    font-weight: 600;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+.order-status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #f3eff8;
+    color: #76518f;
+    font-size: 13px;
+}
+.detail-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+.detail-btn {
+    display: inline-block;
+    padding: 11px 20px;
+    border-radius: 9px;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+}
+.edit-btn { background: #d99424; }
+.back-btn { background: #76518f; }
+@media(max-width: 500px) {
+    .detail-row {
+        flex-direction: column;
+        gap: 5px;
+    }
+    .detail-value { text-align: left; }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="order-detail-page">
+    <div class="order-detail-card">
+
+        <h2>Order Details</h2>
+
+        <div class="detail-row">
+            <span class="detail-label">Order ID</span>
+            <span class="detail-value">#{{ order.id }}</span>
+        </div>
+
+        <div class="detail-row">
+            <span class="detail-label">Assignment Title</span>
+            <span class="detail-value">{{ order.assignment_title }}</span>
+        </div>
+
+        <div class="detail-row">
+            <span class="detail-label">Customer Name</span>
+            <span class="detail-value">{{ order.customer.full_name }}</span>
+        </div>
+
+        <div class="detail-row">
+            <span class="detail-label">Customer Email</span>
+            <span class="detail-value">{{ order.customer.email }}</span>
+        </div>
+
+        <div class="detail-row">
+            <span class="detail-label">Description</span>
+            <span class="detail-value">{{ order.description|linebreaksbr }}</span>
+        </div>
+
+        <div class="detail-row">
+            <span class="detail-label">Status</span>
+            <span class="detail-value">
+                <span class="order-status">{{ order.get_status_display }}</span>
+            </span>
+        </div>
+
+        <div class="detail-row">
+            <span class="detail-label">Created At</span>
+            <span class="detail-value">{{ order.created_at|date:"d M Y, h:i A" }}</span>
+        </div>
+
+        <div class="detail-row">
+            <span class="detail-label">Last Updated</span>
+            <span class="detail-value">{{ order.updated_at|date:"d M Y, h:i A" }}</span>
+        </div>
+
+        <div class="detail-actions">
+            <a href="{% url 'orders:order_edit' order.id %}" class="detail-btn edit-btn">
+                Edit Order
+            </a>
+
+            <a href="{% url 'orders:order_list' %}" class="detail-btn back-btn">
+                Back to Orders
+            </a>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
