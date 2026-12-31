@@ -4,38 +4,14 @@
 
 {% block content %}
 
-<!-- NAVBAR -->
-
-<header class="navbar">
-    <div class="container nav-content">
-
-        <a href="/" class="logo">
-            Class<span>Assignment</span>Help.
-        </a>
-
-        <nav class="nav-links">
-            <a href="/">Home</a>
-            <a href="#services">Services</a>
-            <a href="#about">About</a>
-            <a href="#how-it-works">How It Works</a>
-            <a href="/admin/login/" class="nav-btn">Get Started →</a>
-        </nav>
-
-    </div>
-</header>
-
-
 <!-- HERO SECTION -->
-
 <section class="hero">
     <div class="container hero-content">
-
         <div>
-            <span class="tag">✦ YOUR LEARNING PARTNER</span>
+            <span class="tag">&#10022; YOUR LEARNING PARTNER</span>
 
             <h1>
-                Make Learning
-                <span>Simple & Better.</span>
+                Make Learning&nbsp;<span>Simple & Better.</span>
             </h1>
 
             <p class="hero-text">
@@ -45,38 +21,28 @@
             </p>
 
             <div class="hero-buttons">
-                <a href="#services" class="btn btn-primary">
-                    Explore Services →
+                <a href="{% url 'content:service_list' %}" class="btn btn-primary">
+                    Explore Services &rarr;
                 </a>
-
-                <a href="#about" class="btn btn-outline">
-                    Learn More
-                </a>
+                <a href="#about" class="btn btn-outline">Learn More</a>
             </div>
         </div>
 
         <div class="hero-image">
-
-            <img
-                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=85"
-                alt="Students studying together">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=85"
+                 alt="Students studying together">
 
             <div class="floating-card">
-                ✨ Learn. Grow. Succeed.
+                &#10024; Learn. Grow. Succeed.
                 <small>Your academic journey starts here.</small>
             </div>
-
         </div>
-
     </div>
 </section>
 
-
 <!-- SERVICES -->
-
 <section class="section services" id="services">
     <div class="container">
-
         <div class="section-heading">
             <span class="small-title">WHAT WE OFFER</span>
             <h2>Explore Our Services</h2>
@@ -87,78 +53,49 @@
         </div>
 
         <div class="service-grid">
-
             <div class="service-card">
-                <img
-                    src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=80"
-                    alt="Assignment support">
-
+                <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=80"
+                     alt="Assignment support">
                 <div class="service-info">
                     <h3>Assignment Support</h3>
-                    <p>
-                        Get organized guidance and helpful resources
-                        for your academic assignments.
-                    </p>
-                    <a href="#how-it-works" class="read-more">
-                        Explore More →
-                    </a>
+                    <p>Get organized guidance and helpful resources for your academic assignments.</p>
+                    <a href="{% url 'content:service_list' %}" class="read-more">Explore More &rarr;</a>
                 </div>
             </div>
 
             <div class="service-card">
-                <img
-                    src="https://images.unsplash.com/photo-1456324504439-367cee3b3c32?auto=format&fit=crop&w=800&q=80"
-                    alt="Study resources">
-
+                <img src="https://images.unsplash.com/photo-1456324504439-367cee3b3c32?auto=format&fit=crop&w=800&q=80"
+                     alt="Study resources">
                 <div class="service-info">
                     <h3>Study Resources</h3>
-                    <p>
-                        Explore learning materials that help you
-                        understand important topics.
-                    </p>
-                    <a href="#how-it-works" class="read-more">
-                        Explore More →
-                    </a>
+                    <p>Explore learning materials that help you understand important topics.</p>
+                    <a href="{% url 'content:service_list' %}" class="read-more">Explore More &rarr;</a>
                 </div>
             </div>
 
             <div class="service-card">
-                <img
-                    src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80"
-                    alt="Online learning">
-
+                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80"
+                     alt="Online learning">
                 <div class="service-info">
                     <h3>Online Learning</h3>
-                    <p>
-                        Discover a convenient way to learn,
-                        practice and improve your knowledge.
-                    </p>
-                    <a href="#how-it-works" class="read-more">
-                        Explore More →
-                    </a>
+                    <p>Discover a convenient way to learn, practice and improve your knowledge.</p>
+                    <a href="{% url 'content:service_list' %}" class="read-more">Explore More &rarr;</a>
                 </div>
             </div>
-
         </div>
     </div>
 </section>
 
-
 <!-- WHY CHOOSE US -->
-
 <section class="section why-section" id="about">
     <div class="container why-content">
-
         <div class="why-image">
-            <img
-                src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1000&q=85"
-                alt="Students learning together">
+            <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1000&q=85"
+                 alt="Students learning together">
         </div>
 
         <div class="why-text">
-
             <span class="small-title">WHY CHOOSE US</span>
-
             <h2>Helping Students Move Forward</h2>
 
             <p>
@@ -168,180 +105,161 @@
             </p>
 
             <div class="feature">
-                <div class="feature-icon">✓</div>
+                <div class="feature-icon">&#10003;</div>
                 <div>
                     <h3>Student Friendly</h3>
-                    <p>
-                        A simple and easy-to-use learning platform.
-                    </p>
+                    <p>A simple and easy-to-use learning platform.</p>
                 </div>
             </div>
 
             <div class="feature">
-                <div class="feature-icon">📚</div>
+                <div class="feature-icon">&#128218;</div>
                 <div>
                     <h3>Useful Resources</h3>
-                    <p>
-                        Helpful academic content in one convenient place.
-                    </p>
+                    <p>Helpful academic content in one convenient place.</p>
                 </div>
             </div>
 
             <div class="feature">
-                <div class="feature-icon">⚡</div>
+                <div class="feature-icon">&#9889;</div>
                 <div>
                     <h3>Easy Experience</h3>
-                    <p>
-                        Explore services and learning resources with ease.
-                    </p>
+                    <p>Explore services and learning resources with ease.</p>
                 </div>
             </div>
-
         </div>
-
     </div>
 </section>
 
-
 <!-- HOW IT WORKS -->
-
 <section class="section" id="how-it-works">
     <div class="container">
-
         <div class="section-heading">
             <span class="small-title">GET STARTED</span>
             <h2>How It Works</h2>
-            <p>
-                Start exploring our platform in three simple steps.
-            </p>
+            <p>Start exploring our platform in three simple steps.</p>
         </div>
 
         <div class="steps-grid">
-
             <div class="step-card">
                 <div class="step-number">01</div>
                 <h3>Explore</h3>
-                <p>
-                    Browse through the available academic
-                    services and resources.
-                </p>
+                <p>Browse through the available academic services and resources.</p>
             </div>
 
             <div class="step-card">
                 <div class="step-number">02</div>
                 <h3>Discover</h3>
-                <p>
-                    Find useful information and learning
-                    materials for your needs.
-                </p>
+                <p>Find useful information and learning materials for your needs.</p>
             </div>
 
             <div class="step-card">
                 <div class="step-number">03</div>
                 <h3>Learn & Grow</h3>
-                <p>
-                    Use the resources to support your
-                    learning journey.
-                </p>
+                <p>Use the resources to support your learning journey.</p>
             </div>
-
         </div>
     </div>
 </section>
 
-
 <!-- DYNAMIC DJANGO CONTENT -->
-
 {% if contents %}
 <section class="section content-section">
     <div class="container">
-
         <div class="section-heading">
             <span class="small-title">LATEST UPDATES</span>
             <h2>Discover Our Content</h2>
-            <p>
-                Explore the latest information added to our platform.
-            </p>
+            <p>Explore the latest information added to our platform.</p>
         </div>
 
         <div class="content-grid">
-
             {% for item in contents %}
             <div class="content-card">
-
                 {% if item.image %}
                     <img src="{{ item.image.url }}" alt="{{ item.title }}">
                 {% else %}
-                    <div class="no-image">📖</div>
+                    <div class="no-image">&#128214;</div>
                 {% endif %}
 
                 <div class="content-body">
                     <h3>{{ item.title }}</h3>
                     <p>{{ item.description }}</p>
                 </div>
-
             </div>
             {% endfor %}
-
         </div>
     </div>
 </section>
 {% endif %}
 
-
-<!-- CALL TO ACTION -->
-
-<section class="cta-section">
+<!-- PRICING CTA -->
+<section class="section pricing-cta">
     <div class="container">
-
         <div class="cta-box">
-            <h2>Ready to Start Learning?</h2>
-
+            <span class="small-title">OUR PRICING</span>
+            <h2>Find the Right Plan for You</h2>
             <p>
-                Take the next step in your academic journey.
-                Explore our platform today!
+                Explore our available pricing options and learn
+                more about the services offered.
             </p>
-
-            <a href="#services" class="btn">
-                Explore Now →
+            <a href="{% url 'content:pricing_list' %}" class="btn">
+                View Pricing &rarr;
             </a>
         </div>
-
     </div>
 </section>
 
-
-<!-- FOOTER -->
-
-<footer>
+<!-- FAQ PREVIEW -->
+<section class="section faq-section" id="faq">
     <div class="container">
+        <div class="section-heading">
+            <span class="small-title">HAVE QUESTIONS?</span>
+            <h2>Frequently Asked Questions</h2>
+            <p>Here are some quick answers to help you explore our platform.</p>
+        </div>
 
-        <div class="footer-content">
-
-            <div>
-                <h3>Class Assignment Help.</h3>
-
+        <div class="faq-list">
+            <div class="faq-item">
+                <h3>What is Class Assignment Help?</h3>
                 <p>
-                    Your learning partner for a better,
-                    simpler and more organized academic experience.
+                    It is a platform offering academic resources
+                    and learning support for students.
                 </p>
             </div>
 
-            <div class="footer-links">
-                <h3>Quick Links</h3>
-                <a href="/">Home</a>
-                <a href="#services">Services</a>
-                <a href="#about">About Us</a>
-                <a href="#how-it-works">How It Works</a>
+            <div class="faq-item">
+                <h3>How can I explore the services?</h3>
+                <p>
+                    Visit our Services page to view the available
+                    academic services and information.
+                </p>
             </div>
 
+            <div class="faq-item">
+                <h3>Where can I find pricing details?</h3>
+                <p>
+                    Visit our Pricing page to explore the available
+                    pricing information.
+                </p>
+            </div>
         </div>
-
-        <div class="copyright">
-            © 2026 Class Assignment Help. All Rights Reserved.
-        </div>
-
     </div>
-</footer>
+</section>
+
+<!-- CONTACT CTA -->
+<section class="section contact-cta" id="contact-cta">
+    <div class="container">
+        <div class="cta-box">
+            <h2>Need More Information?</h2>
+            <p>
+                Have a question about our platform?
+                Get in touch with us.
+            </p>
+            <a href="{% url 'content:home' %}#contact" class="btn">
+                Contact Us &rarr;
+            </a>
+        </div>
+    </div>
+</section>
 
 {% endblock %}
