@@ -1,0 +1,36 @@
+﻿{% load static %}
+
+<header class="site-header">
+    <div class="header-container">
+
+        <a href="{% url 'content:home' %}" class="site-logo">
+            <span class="logo-icon">&#10022;</span>
+            <span>ClassAssignment<span class="logo-highlight">Help</span>.</span>
+        </a>
+
+        <nav class="main-navigation">
+            <a href="{% url 'content:home' %}">Home</a>
+            <a href="{% url 'content:service_list' %}">Services</a>
+            <a href="{% url 'content:pricing_list' %}">Pricing</a>
+            <a href="{% url 'content:home' %}#about">About Us</a>
+            <a href="{% url 'content:home' %}#contact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+            {% if user.is_authenticated %}
+                <span class="login-link">Hi, {{ user.first_name|default:user.username }}</span>
+
+                <form method="POST" action="{% url 'accounts:logout' %}" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="register-btn" style="border:none; cursor:pointer;">
+                        Logout
+                    </button>
+                </form>
+            {% else %}
+                <a href="{% url 'accounts:login' %}" class="login-link">Login</a>
+                <a href="{% url 'accounts:register' %}" class="register-btn">Register</a>
+            {% endif %}
+        </div>
+
+    </div>
+</header>

@@ -26,6 +26,9 @@ urlpatterns = [
     # Public Website
     path('', include('content.urls')),
 
+    # Authentication
+    path('accounts/', include('accounts.urls')),
+
     # Customer and User Apps
     path('customers/', include('customers.urls')),
     path('learners/', include('learners.urls')),

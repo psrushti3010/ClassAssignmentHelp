@@ -41,6 +41,7 @@ INSTALLED_APPS = [
 
     # Customer and User Apps
     'customers',
+    'accounts',
     'learners',
 
     # Order Management
